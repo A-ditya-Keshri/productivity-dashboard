@@ -1,4 +1,4 @@
-# 🏭 AI-Powered Worker Productivity Dashboard
+# AI-Powered Worker Productivity Dashboard
 
 A full-stack web application that ingests AI-generated CCTV events from a manufacturing factory, stores them in SQLite, computes real-time productivity metrics, and displays them in a modern dashboard.
 
@@ -6,7 +6,7 @@ A full-stack web application that ingests AI-generated CCTV events from a manufa
 
 ---
 
-## 📐 Architecture Overview
+## Architecture Overview
 
 ```
 ┌─────────────────┐     ┌──────────────────────┐     ┌──────────────────┐
@@ -39,7 +39,7 @@ A full-stack web application that ingests AI-generated CCTV events from a manufa
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 ### Workers
 | Column | Type | Description |
@@ -70,7 +70,7 @@ A full-stack web application that ingests AI-generated CCTV events from a manufa
 
 ---
 
-## 📊 Metric Definitions
+## Metric Definitions
 
 ### Worker-Level Metrics
 | Metric | Definition |
@@ -117,7 +117,7 @@ A full-stack web application that ingests AI-generated CCTV events from a manufa
 
 ---
 
-## ⚠️ Assumptions & Tradeoffs
+## Assumptions & Tradeoffs
 
 1. **Shift duration = 8 hours** (08:00–16:00 UTC) for utilization calculations
 2. **Events are point-in-time observations** — the system infers duration from inter-event gaps
@@ -128,7 +128,7 @@ A full-stack web application that ingests AI-generated CCTV events from a manufa
 
 ---
 
-## 🔌 API Reference
+## API Reference
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -170,7 +170,7 @@ curl -X POST http://localhost:3000/api/events \
 
 ---
 
-## 🛡️ Edge Case Handling
+## Edge Case Handling
 
 ### 1. Intermittent Connectivity
 
@@ -195,7 +195,7 @@ curl -X POST http://localhost:3000/api/events \
 
 ---
 
-## 🧠 Theoretical Questions
+## Theoretical Questions
 
 ### 1. How would you add model versioning?
 
@@ -277,7 +277,7 @@ Site C Edge ──┘   Cluster  Agg    └── Global Dashboard
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Run with Node.js
 ```bash
@@ -299,11 +299,11 @@ To **re-seed** data at any time:
 ```bash
 curl -X POST http://localhost:3000/api/seed
 ```
-Or click the **🌱 Re-seed Data** button in the dashboard.
+Or click the ** Re-seed Data** button in the dashboard.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ai-productivity-dashboard/
@@ -324,7 +324,7 @@ ai-productivity-dashboard/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend:** Node.js + Express.js
 - **Database:** SQLite via better-sqlite3
