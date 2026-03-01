@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-Powered Worker Productivity Dashboard for manufacturing factory monitoring">
+  <title>AI Productivity Dashboard — Factory Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ─── Header ──────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">🏭</span>
+        <h1>Factory<span class="accent">AI</span></h1>
+      </div>
+      <span class="tagline">Productivity Intelligence</span>
+    </div>
+    <div class="header-right">
+      <button id="btn-refresh" class="btn btn-ghost" title="Refresh metrics">
+        <span class="btn-icon">🔄</span> Refresh
+      </button>
+      <button id="btn-seed" class="btn btn-primary" title="Re-seed sample data">
+        <span class="btn-icon">🌱</span> Re-seed Data
+      </button>
+      <div class="status-dot" id="status-dot" title="API Status"></div>
+    </div>
+  </header>
+
+  <!-- ─── Navigation Tabs ─────────────────────────────────────── -->
+  <nav class="tab-nav" id="tab-nav">
+    <button class="tab active" data-tab="factory">
+      <span class="tab-icon">📊</span> Factory Overview
+    </button>
+    <button class="tab" data-tab="workers">
+      <span class="tab-icon">👷</span> Workers
+    </button>
+    <button class="tab" data-tab="workstations">
+      <span class="tab-icon">⚙️</span> Workstations
+    </button>
+  </nav>
+
+  <!-- ─── Main Content ────────────────────────────────────────── -->
+  <main class="main-content">
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Factory Tab -->
+    <section class="tab-panel active" id="panel-factory">
+      <div class="section-header">
+        <h2>Factory Overview</h2>
+        <p class="section-subtitle">Real-time productivity intelligence across all workers and workstations</p>
+      </div>
+      <div class="summary-grid" id="factory-summary"></div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Worker Utilization</h3>
+          <div id="worker-bar-chart" class="bar-chart-container"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Workstation Throughput</h3>
+          <div id="station-bar-chart" class="bar-chart-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workers Tab -->
+    <section class="tab-panel" id="panel-workers">
+      <div class="section-header">
+        <h2>Worker Metrics</h2>
+        <div class="filter-row">
+          <label for="worker-filter">Filter by Worker:</label>
+          <select id="worker-filter" class="filter-select">
+            <option value="all">All Workers</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="worker-cards"></div>
+    </section>
+
+    <!-- Workstations Tab -->
+    <section class="tab-panel" id="panel-workstations">
+      <div class="section-header">
+        <h2>Workstation Metrics</h2>
+        <div class="filter-row">
+          <label for="station-filter">Filter by Workstation:</label>
+          <select id="station-filter" class="filter-select">
+            <option value="all">All Workstations</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="station-cards"></div>
+    </section>
+  </main>
+
+  <!-- ─── Footer ──────────────────────────────────────────────── -->
+  <footer class="app-footer">
+    <p>AI-Powered CCTV Worker Productivity System &middot; Data refreshes on demand</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
